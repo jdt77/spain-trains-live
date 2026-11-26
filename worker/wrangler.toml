@@ -1,0 +1,11 @@
+# Cloudflare Worker that relays Renfe's live feeds for the static site. Deploy from this folder:
+#   npx wrangler@4 deploy
+# The URL will be https://spain-trains-relay.<your-workers-subdomain>.workers.dev; put it in js/config.js (RELAY).
+name = "spain-trains-relay"
+main = "src/index.js"
+compatibility_date = "2025-09-01"
+workers_dev = true
+
+[vars]
+# Browser origins allowed to read the feeds (comma separated). Requests without an Origin header (curl) are allowed.
+ALLOWED_ORIGINS = "https://jdt77.github.io,http://localhost:8933,http://127.0.0.1:8933,http://localhost:8931"

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="canonical" href="https://jdt77.github.io/spain-trains-live/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://jdt77.github.io/spain-trains-live/">
+  <meta property="og:title" content="Trenes de España: Spain's trains, live">
+  <meta property="og:description" content="Every Renfe train moving in real time on a hex strategy map of Spain: punctuality, delays, departure boards and service notices, from Renfe open data.">
+  <meta property="og:image" content="https://jdt77.github.io/spain-trains-live/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Trenes de España — Spain's trains, live</title>
+  <meta name="description" content="Every Renfe train moving in real time on a hex strategy map of Spain: stations, lines, delays and service notices as a railway-company management screen. Live data from Renfe (CC BY 4.0).">
+  <meta name="theme-color" content="#131e2a">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31' fill='%23120d06'/%3E%3Ccircle cx='32' cy='32' r='28' fill='%23c9a45c'/%3E%3Crect x='14' y='22' width='36' height='18' rx='5' fill='%231b2430'/%3E%3Crect x='18' y='26' width='9' height='6' fill='%23f2d16b'/%3E%3Crect x='30' y='26' width='9' height='6' fill='%23f2d16b'/%3E%3Ccircle cx='22' cy='44' r='4' fill='%231b2430'/%3E%3Ccircle cx='42' cy='44' r='4' fill='%231b2430'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header id="topbar">
+    <div class="brand" title="Trenes de España: Spain's trains, live"><span class="brand-emblem" aria-hidden="true"></span><span class="brand-text">Trenes</span></div>
+    <div id="report" class="report" aria-label="Company report: the network right now"></div>
+    <div class="spacer"></div>
+    <div id="feed-state" class="feed-state" role="status" aria-live="polite"></div>
+    <div class="search" role="search">
+      <span class="search-ic" aria-hidden="true">⌕</span>
+      <input id="search-input" type="search" placeholder="Station, train number, network" autocomplete="off" spellcheck="false"
+        role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="search-results" aria-label="Search (/ or Ctrl K)">
+      <kbd class="search-kbd" aria-hidden="true">/</kbd>
+    </div>
+    <div id="turn" class="turn" title="Live time in Spain (Europe/Madrid)"></div>
+    <div class="tb-buttons">
+      <button id="btn-help" class="btn btn-icon" aria-label="Keyboard and mouse help" title="Help (?)">?</button>
+      <button id="btn-about" class="btn" title="About, sources and what each number means">📜 <span>About</span></button>
+    </div>
+  </header>
+
+  <div id="ticker" class="ticker" title="The Rail Gazette: Renfe's service notices (click to read, G)">
+    <div class="tk-mast">The Rail Gazette</div>
+    <div class="tk-window"><div id="ticker-track" class="tk-track"></div></div>
+    <button id="btn-gazette" class="tk-open">Read ▸</button>
+  </div>
+
+  <canvas id="map" role="img" aria-label="Live map of Spain's trains"></canvas>
+  <div id="mode-banner" class="mode-banner panel" role="alert" hidden></div>
+
+  <div id="tooltip" class="tooltip" hidden></div>
+  <aside id="panel" class="panel side-panel" hidden role="region" aria-label="Details"></aside>
+
+  <div id="lens-area">
+    <div id="net-picker" class="panel net-picker" hidden role="dialog" aria-label="Cercanías networks"></div>
+    <div id="legend" class="panel legend" hidden role="group" aria-label="Legend"></div>
+    <div id="lens-dock" class="panel lens-dock" role="toolbar" aria-label="Filters and lenses"></div>
+  </div>
+
+  <div id="minimap-wrap" class="panel"><canvas id="minimap" aria-label="Minimap: click to jump" role="img"></canvas></div>
+  <button id="btn-minimap" class="panel minimap-toggle" aria-pressed="true" aria-controls="minimap-wrap" aria-label="Toggle the minimap">▾</button>
+
+  <div id="search-results" class="panel search-results" role="listbox" aria-label="Search results" hidden></div>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <div id="gazette" class="modal" hidden>
+    <div id="gazette-card" class="gazette" role="dialog" aria-modal="true" aria-label="The Rail Gazette"></div>
+  </div>
+  <div id="help" class="modal" hidden>
+    <div id="help-card" class="help-card panel" role="dialog" aria-modal="true" aria-label="Help"></div>
+  </div>
+  <div id="about" class="modal" hidden>
+    <div class="about-card panel" role="dialog" aria-modal="true" aria-label="About and sources">
+      <button class="close icon-btn" data-close aria-label="Close">✕</button>
+      <article id="about-body"></article>
+    </div>
+  </div>
+
+  <div id="loading">Laying the tracks…</div>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
